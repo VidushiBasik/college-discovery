@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 type College = {
   id: string;
@@ -45,88 +46,9 @@ export default function ComparePage() {
   ];
 
   return (
-    <main className="min-h-screen bg-white">
-      <nav className="border-b border-gray-100 px-8 py-4 flex items-center justify-between">
-        <Link href="/" className="text-lg font-bold tracking-tight text-black">
-          CollegeDiscovery
-        </Link>
-        <div className="flex gap-6 items-center">
-          <Link href="/colleges" className="text-sm text-gray-500 hover:text-black">Explore</Link>
-          <Link href="/compare" className="text-sm text-black font-medium">Compare</Link>
-          <Link href="/login" className="text-sm px-4 py-2 rounded-md bg-black text-white hover:bg-gray-800">Login</Link>
-        </div>
-      </nav>
+    <main style={{ backgroundColor: "#FFFBF4", minHeight: "100vh" }}>
+      <Navbar active="compare" />
 
       <div className="max-w-5xl mx-auto px-8 py-10">
-        <h1 className="text-3xl font-bold text-black mb-2">Compare Colleges</h1>
-        <p className="text-gray-400 text-sm mb-8">Select two colleges to compare them side by side</p>
-
-        {/* Selectors */}
-        <div className="grid grid-cols-2 gap-6 mb-10">
-          {[0, 1].map((i) => (
-            <div key={i}>
-              <label className="text-xs text-gray-400 uppercase tracking-wider mb-2 block">
-                College {i + 1}
-              </label>
-              <select
-                value={selected[i]}
-                onChange={(e) => {
-                  const updated = [...selected];
-                  updated[i] = e.target.value;
-                  setSelected(updated);
-                }}
-                className="w-full border border-gray-200 rounded-md px-4 py-2.5 text-sm text-gray-700 focus:outline-none focus:border-gray-400"
-              >
-                <option value="">Select a college</option>
-                {allColleges.map((c) => (
-                  <option key={c.id} value={c.id}>{c.name}</option>
-                ))}
-              </select>
-            </div>
-          ))}
-        </div>
-
-        {/* Comparison Table */}
-        {colleges[0] || colleges[1] ? (
-          <div className="border border-gray-100 rounded-lg overflow-hidden">
-            {/* Header */}
-            <div className="grid grid-cols-3 bg-gray-50 border-b border-gray-100">
-              <div className="p-4 text-xs text-gray-400 uppercase tracking-wider">Metric</div>
-              {colleges.map((c, i) => (
-                <div key={i} className="p-4 border-l border-gray-100">
-                  {c ? (
-                    <div>
-                      <p className="font-semibold text-black text-sm">{c.name}</p>
-                      <p className="text-xs text-gray-400">{c.location}</p>
-                    </div>
-                  ) : (
-                    <p className="text-sm text-gray-300">Not selected</p>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            {/* Rows */}
-            {rows.map((row, ri) => (
-              <div
-                key={row.label}
-                className={`grid grid-cols-3 border-b border-gray-100 ${ri % 2 === 0 ? "bg-white" : "bg-gray-50/50"}`}
-              >
-                <div className="p-4 text-sm text-gray-500">{row.label}</div>
-                {colleges.map((c, i) => (
-                  <div key={i} className="p-4 border-l border-gray-100 text-sm font-medium text-black">
-                    {c ? row.fn(c) : <span className="text-gray-300">—</span>}
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="border border-gray-100 rounded-lg p-16 text-center">
-            <p className="text-gray-300 text-sm">Select colleges above to start comparing</p>
-          </div>
-        )}
-      </div>
-    </main>
-  );
-}
+        <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: "#565449" }}>Compare</p>
+        <h1 className="text-4xl font-bold mb-2" style={{ color: "#11120D" }}>Compare

@@ -11,9 +11,7 @@ export async function GET(req: NextRequest) {
 
   const colleges = await prisma.college.findMany({
     where: {
-      ...(search && {
-        name: { contains: search, mode: "insensitive" },
-      }),
+      ...(search && { name: { contains: search, mode: "insensitive" } }),
       ...(stream && { stream }),
       ...(type && { type }),
     },
